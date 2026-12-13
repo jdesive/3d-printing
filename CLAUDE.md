@@ -21,14 +21,17 @@ idea ──► designs/<name>/design.md ──► model.scad ──► out/*.stl
    whether the mesh is manifold (needs `admesh`).
 4. **Slice.** `make slice NAME=<name>` uses PrusaSlicer CLI with `config/slicer/$(PROFILE).ini`.
    Report estimated time and filament use from the G-code header.
-5. **Print.** `make print NAME=<name>` uploads and starts the job.
+5. **Hand off.** The sandbox gateway blocks private LAN addresses, so the agent cannot reach
+   the printer. Tell the user which file to upload; they run `make upload NAME=<name>` (or
+   `scripts/moonraker.sh upload <file>`) on the host and start the print themselves.
 
 ## Rules
 
-- **Never start a print without explicit user confirmation for that specific job.** A print
-  runs heaters and motors unattended. Always run `scripts/moonraker.sh status` first and
-  confirm the printer is idle, the right filament is loaded, and the bed is clear.
-- Upload-only (`scripts/moonraker.sh upload`) is safe to do without confirmation.
+- **The user starts prints.** Never start a print, heat, move axes, change `printer.cfg` or
+  flash firmware without the user's explicit OK for that specific action. They start prints
+  themselves and watch the first layer.
+- Uploading G-code to Moonraker is allowed without confirmation (when reachable).
+- Ask which filament is loaded before slicing for a print; don't assume.
 - Design for FDM: prefer flat bottoms, avoid overhangs > 45° without supports, minimum wall
   2 × nozzle width (0.8 mm for 0.4 nozzle), min feature ~1 mm, holes printed vertically come
   out undersized — use `hole()` from the lib which adds clearance.
@@ -37,6 +40,22 @@ idea ──► designs/<name>/design.md ──► model.scad ──► out/*.stl
 - Keep `design.md` revision log current: what changed and why, especially after a failed
   or test print.
 - Generated files (`out/`) are gitignored; the `.scad` source is the source of truth.
+
+## Printer
+
+Ender 3 Pro — Klipper + Mainsail on a Raspberry Pi 4 (`http://ender3pro.local`), Creality 4.2.7
+board (STM32F103), CR Touch, dual Z, direct drive, 0.4 mm nozzle, 1.75 mm filament.
+
+- Glass bed 235 × 235, Z 250. Keep parts clear of the corner clips (stay roughly within the
+  central 200 × 200 mm).
+- **Nozzle never above 240 °C** (PTFE-lined hotend). Bed ≤ 110 °C. Accel limit 1000 mm/s².
+  `scripts/slice.sh` enforces the temperature limits and deletes G-code that exceeds them.
+- Start/end G-code lives in `config/slicer/default.ini` (from the setup handoff): heats the bed,
+  `G28`, `BED_MESH_PROFILE LOAD=default`, heats the nozzle. There is no `PRINT_START` macro.
+- Calibration state (2026-12-12): homing, probe, Z offset, bed mesh (range 0.43 mm) and
+  extruder steps done; first layer verified 2026-12-13 (`first-layer-test`). Not yet tuned:
+  pressure advance, flow, retraction (1 mm is a starting value).
+- PETG starting point: bed 70 °C, nozzle within the spool's range, max 240 °C.
 
 ## Layout
 
@@ -58,5 +77,6 @@ see README "Setup". Scripts print a clear error if a tool is missing.
 
 Installed: OpenSCAD 2021.01, PrusaSlicer 2.5.0 (Debian). PrusaSlicer 2.5 predates the `klipper`
 G-code flavor and `firmware` object labels, so profiles use `gcode_flavor = marlin2`,
-`gcode_label_objects = 1`, and `M190 S0`/`M109 S0` before `PRINT_START` to stop duplicate
-heat-up. A full OpenSCAD render takes ~40 s for a moderately detailed part.
+`gcode_label_objects = 1`, and `machine_limits_usage = time_estimate_only`. Because the start
+G-code contains `M190`/`M109`, PrusaSlicer doesn't insert its own heat-up. A full OpenSCAD
+render takes ~40 s for a moderately detailed part.

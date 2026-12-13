@@ -64,6 +64,18 @@ module nut_trap(af = 5.5, depth = 2.5, h = 10) {
         cylinder(d = (af + 2 * CLEARANCE_SNUG) / cos(30), h = depth + EPS, $fn = 6);
 }
 
+// Keyhole for hanging a wall-mounted plate on a screw left proud of the wall.
+// Plate lies on z = 0 (wall face) to z = t, +y is up on the wall. Enter at the big hole,
+// slide the plate down so the shank locks at the top of the slot; the head sits in a recess.
+// Defaults: #8 / 4 mm screw in a drywall anchor, head left ~3 mm proud.
+module keyhole(t, screw_d = 4.6, head_d = 9, head_h = 3.5, slide = 10) {
+    translate([0, -slide / 2, -EPS]) cylinder(d = head_d + 1, h = t + 2 * EPS);
+    hull() for (y = [-1, 1]) translate([0, y * slide / 2, -EPS])
+        cylinder(d = screw_d, h = t + 2 * EPS);
+    hull() for (y = [-1, 1]) translate([0, y * slide / 2, -EPS])
+        cylinder(d = head_d, h = head_h + EPS);
+}
+
 // 45° chamfer ring to subtract from the bottom edge of a hole (elephant-foot relief).
 module bottom_chamfer(d, c = 0.4) {
     translate([0, 0, -EPS]) cylinder(d1 = d + 2 * c, d2 = d, h = c + EPS);

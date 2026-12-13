@@ -40,9 +40,9 @@ The agent runs in a kennel sandbox, so tools and network access are configured o
    `MOONRAKER_URL`. If Moonraker requires an API key, prefer a kennel secret
    (`secrets:` in `.kennel/config.yaml`, `env: MOONRAKER_API_KEY`) over writing it to a file.
 
-4. **Slicer profile** — `config/slicer/default.ini` is a generic placeholder. Export your real
-   profile from PrusaSlicer (File → Export → Export Config) into `config/slicer/<name>.ini`
-   and use `PROFILE=<name>` or replace `default.ini`.
+4. **Slicer profile** — `config/slicer/default.ini` is set up for the Ender 3 Pro (Klipper, glass
+   bed, 240 °C nozzle cap). Filament overlays live alongside it (`FILAMENT=petg`). `slice.sh`
+   rejects G-code above `MAX_NOZZLE_C` (240) / `MAX_BED_C` (110).
 
 5. **Calibrate fits** — print `designs/tolerance-test` and update `CLEARANCE_*` in
    `lib/common.scad` with the smallest clearance that fits for your printer.

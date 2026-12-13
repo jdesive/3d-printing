@@ -43,19 +43,6 @@ plate_w   = 2 * (rail_in + lip_t + wing_w);
 key_x     = rail_in + lip_t + wing_w / 2;
 key_y     = plate_len / 2 - 18;
 
-// Keyhole for a wall screw: enter at the big hole, slide down so the shank locks in the slot.
-// The head sits in a recess on the wall side.
-module keyhole() {
-    // entry hole, through
-    translate([0, -keyhole_slide / 2, -EPS]) cylinder(d = wall_head_d + 1, h = plate_t + 2 * EPS);
-    // shank slot, through
-    hull() for (y = [-1, 1]) translate([0, y * keyhole_slide / 2, -EPS])
-        cylinder(d = wall_screw_d, h = plate_t + 2 * EPS);
-    // head recess on the wall side
-    hull() for (y = [-1, 1]) translate([0, y * keyhole_slide / 2, -EPS])
-        cylinder(d = wall_head_d, h = wall_head_h + EPS);
-}
-
 // Slotted hole for a PSU screw, head counterbored on the wall side.
 module psu_slot() {
     hull() for (y = [-1, 1]) translate([0, y * psu_hole_slop, -EPS])
@@ -74,7 +61,8 @@ module bracket() {
                     rounded_box([lip_t, plate_len, lip_h], r = 1);
         }
         for (y = [-1, 1]) translate([0, y * psu_hole_dist / 2, 0]) psu_slot();
-        for (x = [-1, 1], y = [-1, 1]) translate([x * key_x, y * key_y, 0]) keyhole();
+        for (x = [-1, 1], y = [-1, 1]) translate([x * key_x, y * key_y, 0])
+            keyhole(plate_t, wall_screw_d, wall_head_d, wall_head_h, keyhole_slide);
     }
 }
 

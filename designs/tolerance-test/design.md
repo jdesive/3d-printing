@@ -11,7 +11,7 @@ Calibrate fit clearances for this printer/filament. Results feed `CLEARANCE_*` i
 | Clearance steps     | 0.0 – 0.5 mm | Labelled next to each hole |
 
 ## Print
-- Material: whatever you print most (repeat per material if fits differ)
+- Material: PETG (repeat per material if fits differ) — `make slice NAME=tolerance-test FILAMENT=petg`
 - Orientation: as modelled, flat on bed
 - Supports: none
 - Profile: default
@@ -26,3 +26,4 @@ Calibrate fit clearances for this printer/filament. Results feed `CLEARANCE_*` i
 | Date | Change | Why / result |
 |------|--------|--------------|
 | 2026-12-12 | Created | Initial calibration part |
+| 2026-12-13 | Sliced for PETG on Ender 3 Pro profile | 13.5 g, ~1 h 51 m; awaiting fit results |

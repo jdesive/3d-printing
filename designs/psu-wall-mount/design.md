@@ -44,7 +44,7 @@ printer can be unplugged and moved away for maintenance/upgrades without unbolti
   face, and layers run parallel to the wall so the screw loads don't split layers.
 - Supports: none (recess ceilings are short bridges)
 - Slice: `make slice NAME=psu-wall-mount FILAMENT=petg SLICE_ARGS="--perimeters 4 --fill-density 40%"`
-- Estimate (placeholder profile): 93 g, ~8 h 50 m for both parts
+- Estimate (Ender 3 Pro profile, 1000 mm/s² accel): 93 g, ~9 h 6 m for both parts
 
 ## Revisions
 | Date | Change | Why / result |
