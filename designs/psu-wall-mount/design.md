@@ -52,3 +52,4 @@ printer can be unplugged and moved away for maintenance/upgrades without unbolti
 | 2026-12-12 | Created | Draft spec |
 | 2026-12-12 | Answers: XT60 plug, drywall, vertical terminals-down, measured 248 × 114 × 29.5 | |
 | 2026-12-12 | v1 model: side-hole bracket with keyholes + separate XT60 dock | Uses known holes; dock placement independent of switch-box geometry |
+| 2026-12-13 | **Superseded** by shelf-psu-mount (see printer-shelf) | Printer shelf plan; kept for reference |

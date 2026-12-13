@@ -48,3 +48,4 @@ and hang them side by side. Low drag for the direct-drive extruder pulling from 
 |------|--------|--------------|
 | 2026-12-13 | Created | Bearing roller arm + PTFE guide, user choices |
 | 2026-12-13 | v1 model | Dropped gusset (collides with spool), shortened arm + chamfer so hub clears lip, split PTFE guide off (plate 183 → 104 mm, 84 → 60 g) |
+| 2026-12-13 | **Superseded** by wood shelf + rod (user) (see printer-shelf) | Printer shelf plan; kept for reference |

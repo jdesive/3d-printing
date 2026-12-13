@@ -6,15 +6,16 @@ include <../../lib/common.scad>
 /* [Test] */
 peg_d      = 10;     // nominal diameter of pegs and holes
 steps      = 6;      // number of clearance steps
-step_size  = 0.1;    // clearance increment per side
+start      = -0.03;  // clearance of the first hole, per side (negative = interference)
+step_size  = 0.03;   // clearance increment per side
 plate_h    = 4;
-peg_h      = 8;
+peg_h      = 6;
 pitch      = peg_d + 6;
 
 /* [Hidden] */
 label_depth = 0.6;
 
-function clearance(i) = i * step_size;
+function clearance(i) = round((start + i * step_size) * 1000) / 1000;
 
 module label(txt) {
     linear_extrude(label_depth + EPS)

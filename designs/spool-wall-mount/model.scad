@@ -73,8 +73,8 @@ module bearing_cut(z) {
         cube([brg_d + 2 * brg_gap, slot_top - slot_bot, brg_t + brg_gap]);
     // axle grooves, open at the top: the pin drops in and the spool's weight holds it down
     hull() {
-        translate([0, axle_y, z]) cylinder(d = pin_d + 2 * CLEARANCE_SNUG, h = brg_t + 2 * pin_seat, center = true);
-        translate([0, slot_top, z]) cube([pin_d + 2 * CLEARANCE_SNUG, EPS, brg_t + 2 * pin_seat], center = true);
+        translate([0, axle_y, z]) cylinder(d = pin_d + 2 * CLEARANCE_LOOSE, h = brg_t + 2 * pin_seat, center = true);
+        translate([0, slot_top, z]) cube([pin_d + 2 * CLEARANCE_LOOSE, EPS, brg_t + 2 * pin_seat], center = true);
     }
 }
 

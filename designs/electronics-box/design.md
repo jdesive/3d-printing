@@ -58,3 +58,4 @@ printer directly in front of the wall, budget ~1 m per lead plus slack.
 | Date | Change | Why / result |
 |------|--------|--------------|
 | 2026-12-13 | Created | Draft spec; user chose Pi + mainboard + screen on the wall |
+| 2026-12-13 | **Superseded** by shelf-pi-mount + mainboard mount (see printer-shelf) | Printer shelf plan; kept for reference |

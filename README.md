@@ -14,6 +14,7 @@ make print NAME=phone-stand    # upload + start (asks for confirmation)
 ```
 
 Override parameters at render time: `make render NAME=tolerance-test DEFS='-D steps=6'`.
+String values need inner quotes: `DEFS="-D 'part=\"template\"'"`.
 
 ## Setup
 

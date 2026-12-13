@@ -6,10 +6,13 @@
 NOZZLE          = 0.4;
 LAYER           = 0.2;
 MIN_WALL        = 2 * NOZZLE;
-CLEARANCE_PRESS = 0.10;  // press / interference fit (per side)
-CLEARANCE_SNUG  = 0.20;  // snug, assembles by hand
-CLEARANCE_LOOSE = 0.35;  // free-sliding / rotating
-HOLE_COMP       = 0.15;  // extra radius for vertical holes (they print undersized)
+// Measured 2026-12-13 (tolerance-test v2, PETG, Ender 3 Pro): -0.03 = hard to pull apart,
+// 0 = best hand fit, 0.03 = spins freely.
+CLEARANCE_PRESS = -0.03; // press / interference fit (per side)
+CLEARANCE_SNUG  = 0;     // snug, assembles by hand
+CLEARANCE_LOOSE = 0.03;  // free-sliding / rotating
+SCREW_CLEARANCE = 0.2;   // screw through-holes, per side over nominal (ISO medium: M3 3.4, M4 4.4)
+HOLE_COMP       = 0;     // extra radius for vertical holes; 0.15 tested loose on this printer (2026-12-13)
 
 $fa = 2;
 $fs = 0.3;
@@ -47,9 +50,9 @@ module teardrop_hole(d, l) {
 // Countersunk metric screw hole (ISO 10642 style head), head at z = h.
 module countersunk_hole(m = 3, h = 10) {
     head_d = 2 * m;
-    hole(m, h, CLEARANCE_SNUG);
+    hole(m, h, SCREW_CLEARANCE);
     translate([0, 0, h - head_d / 2 + EPS])
-        cylinder(d1 = 0, d2 = head_d + 2 * EPS + 2 * CLEARANCE_SNUG, h = head_d / 2 + EPS);
+        cylinder(d1 = 0, d2 = head_d + 2 * EPS + 2 * SCREW_CLEARANCE, h = head_d / 2 + EPS);
 }
 
 // Pocket for a brass heat-set insert, opening at z = h.

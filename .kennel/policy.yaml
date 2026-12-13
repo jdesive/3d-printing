@@ -15,6 +15,14 @@ presets: []
 rules:
   - host: ender3pro.local
     action: allow
+  - host: printables.com
+    action: allow
+  - host: www.thingiverse.com
+    action: allow
+  - host: thingiverse.com
+    action: allow
+  - host: www.printables.com
+    action: allow
 #  - host: api.example.com
 #    ports: [443]
 #    note: "partner API"
