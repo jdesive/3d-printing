@@ -1,0 +1,70 @@
+// Shared helpers for FDM parts. Include with:  include <../../lib/common.scad>
+// All units in mm.
+
+// ---- Printer / process constants -------------------------------------------
+// Calibrate CLEARANCE_* with designs/tolerance-test on the actual printer.
+NOZZLE          = 0.4;
+LAYER           = 0.2;
+MIN_WALL        = 2 * NOZZLE;
+CLEARANCE_PRESS = 0.10;  // press / interference fit (per side)
+CLEARANCE_SNUG  = 0.20;  // snug, assembles by hand
+CLEARANCE_LOOSE = 0.35;  // free-sliding / rotating
+HOLE_COMP       = 0.15;  // extra radius for vertical holes (they print undersized)
+
+$fa = 2;
+$fs = 0.3;
+
+EPS = 0.01;  // overlap to avoid coplanar faces in differences
+
+// ---- Shapes ----------------------------------------------------------------
+
+// Cube with rounded vertical edges. center applies to X/Y only; Z starts at 0.
+module rounded_box(size, r = 2, center = true) {
+    r = min(r, size[0] / 2, size[1] / 2);
+    translate(center ? [0, 0, 0] : [size[0] / 2, size[1] / 2, 0])
+        linear_extrude(size[2])
+            offset(r) square([size[0] - 2 * r, size[1] - 2 * r], center = true);
+}
+
+// Vertical through-hole of nominal diameter d, compensated for FDM shrinkage.
+// Subtract from a part; extends EPS beyond both faces.
+module hole(d, h, clearance = 0) {
+    translate([0, 0, -EPS])
+        cylinder(d = d + 2 * (HOLE_COMP + clearance), h = h + 2 * EPS);
+}
+
+// Teardrop hole along X for horizontal holes — prints without support.
+module teardrop_hole(d, l) {
+    r = d / 2 + HOLE_COMP;
+    rotate([0, 90, 0]) rotate([0, 0, 90])
+        linear_extrude(l + 2 * EPS, center = true)
+            hull() {
+                circle(r);
+                translate([r * sqrt(2), 0]) circle(EPS);
+            }
+}
+
+// Countersunk metric screw hole (ISO 10642 style head), head at z = h.
+module countersunk_hole(m = 3, h = 10) {
+    head_d = 2 * m;
+    hole(m, h, CLEARANCE_SNUG);
+    translate([0, 0, h - head_d / 2 + EPS])
+        cylinder(d1 = 0, d2 = head_d + 2 * EPS + 2 * CLEARANCE_SNUG, h = head_d / 2 + EPS);
+}
+
+// Pocket for a brass heat-set insert, opening at z = h.
+// Common sizes: M3 -> d 4.0, len 5.7 ; M4 -> d 5.6, len 8.1 (check your inserts).
+module heatset_pocket(d = 4.0, len = 5.7, h = 10) {
+    translate([0, 0, h - len]) cylinder(d = d, h = len + EPS);
+}
+
+// Hex nut trap (across-flats af, e.g. M3 = 5.5), opening at z = h.
+module nut_trap(af = 5.5, depth = 2.5, h = 10) {
+    translate([0, 0, h - depth])
+        cylinder(d = (af + 2 * CLEARANCE_SNUG) / cos(30), h = depth + EPS, $fn = 6);
+}
+
+// 45° chamfer ring to subtract from the bottom edge of a hole (elephant-foot relief).
+module bottom_chamfer(d, c = 0.4) {
+    translate([0, 0, -EPS]) cylinder(d1 = d + 2 * c, d2 = d, h = c + EPS);
+}

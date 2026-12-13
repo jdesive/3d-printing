@@ -26,7 +26,7 @@ agent:
   # Non-secret environment for the agent. Proxy, loader and kennel variables are refused.
   # env: {NODE_ENV: development}
   # Extra Debian packages baked into the agent image at build time.
-  # apt_packages: [postgresql-client]
+  apt_packages: [openscad, prusa-slicer, xvfb, xauth, admesh]
   # Replace the pinned Debian base. Must be Debian/Ubuntu based and pinned by digest.
   # base_image: "repo:tag@sha256:..."
 

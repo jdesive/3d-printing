@@ -12,7 +12,9 @@ presets: []
 
 # Your own rules. Exact hostnames are safest. `*.example.com` matches exactly one label below
 # example.com; wildcards over user-content domains (github.io, s3.amazonaws.com, ...) are refused.
-rules: []
+rules:
+  - host: ender3pro.local
+    action: allow
 #  - host: api.example.com
 #    ports: [443]
 #    note: "partner API"

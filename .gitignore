@@ -1,0 +1,8 @@
+# Generated artefacts — regenerate with make render / make slice
+designs/*/out/
+
+# Local printer connection details (may contain an API key)
+config/printer.env
+
+*.bak
+.DS_Store

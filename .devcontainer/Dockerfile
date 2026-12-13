@@ -1,4 +1,4 @@
-# kennel:generated sha256=9511bd3facfedeb916b0653dda0838a9c693ec897c05a9ff3ad2571970b84eb5
+# kennel:generated sha256=d9aad488e79514184c6cc9c79f98ac7baf4af8325c8a071af2f83f2749b5dcc7
 # Agent image for 3d-printing.
 # Built on the HOST network (not sandboxed). At run time the container is attached only to the
 # internal `sandbox` network, so it reaches the internet only through the gateway.
@@ -28,15 +28,20 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     rm -f /etc/apt/apt.conf.d/docker-clean \
  && apt-get update \
  && apt-get install -y --no-install-recommends \
+      admesh \
       ca-certificates \
       curl \
       git \
       jq \
       less \
       make \
+      openscad \
       procps \
+      prusa-slicer \
       ripgrep \
-      unzip
+      unzip \
+      xauth \
+      xvfb
 
 COPY --from=agent-claude /opt/claude /opt/claude
 RUN ln -s /opt/claude/node_modules/.bin/claude /usr/local/bin/claude \
