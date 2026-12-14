@@ -26,3 +26,4 @@ facing the floor. Open window in the plate for airflow.
 | Date | Change | Why / result |
 |------|--------|--------------|
 | 2026-12-13 | Created | Shelf plan: Pi screwed straight under the shelf |
+| 2026-12-14 | Printed | |

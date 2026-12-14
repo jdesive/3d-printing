@@ -8,7 +8,7 @@
 include <../../lib/common.scad>
 
 /* [Part] */
-part = "mount"; // [mount, template, fan_duct]
+part = "mount"; // [mount, template, fan_duct, spacers]
 
 /* [Board] */
 board_l = 102;         // Creality spec 102 × 70; width measured 70.47
@@ -34,7 +34,7 @@ slot       = 3;        // ± slot travel on the wood-screw holes
 /* [Driver fan duct] */
 // Driver row (heatsinks) estimated from the photo: x 7–76, y 47–57. The duct hangs from
 // holes A and B on spacers and spreads a 40 mm fan across all four drivers.
-heatsink_h = 6;        // heatsink height above the PCB (estimate; measure if possible)
+heatsink_h = 6;        // heatsink height above the PCB (estimate; 9 mm spacers dry-fit OK 2026-12-14)
 duct_open  = [[4, 44], [79, 58]];   // outlet rectangle under the driver row (x, y)
 duct_h     = 14;       // outlet → fan face
 duct_wall  = 1.6;
@@ -140,6 +140,7 @@ module spacer() {
 }
 
 if (part == "template") template();
+else if (part == "spacers") for (i = [0, 1]) translate([i * 12, 0, 0]) spacer();
 else if (part == "fan_duct") {
     fan_duct();
     for (i = [0, 1]) translate([board_l + 10, 20 + i * 12, 0]) spacer();

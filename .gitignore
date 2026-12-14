@@ -6,3 +6,6 @@ config/printer.env
 
 *.bak
 .DS_Store
+
+# Reference photos/mockups stay local (not published)
+designs/*/ref/

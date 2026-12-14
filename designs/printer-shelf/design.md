@@ -25,7 +25,7 @@ designs (`designs/<part>/`) and are listed below.
 |------|--------|-------|
 | `shelf-psu-mount` | v1 done | Two U-straps; legs bolt into the PSU side M4 holes, ears screw to the shelf. Replaces `psu-wall-mount` |
 | `shelf-pi-mount` | v1 done | Plate + standoffs, slotted wood-screw tabs |
-| `shelf-mainboard-mount` | v1 done | Fan duct for the stock 40 mm fan. 5 standoffs from caliper measurements + 9-min hole-check template. Replaces `electronics-box` |
+| `shelf-mainboard-mount` | v1 done, holes verified | Fan duct for the stock 40 mm fan. 5 standoffs from caliper measurements + 9-min hole-check template. Replaces `electronics-box` |
 | Screen housing | New | Under the front edge, face flush with it; needs screen PCB measurements |
 | `shelf-cable-grommet` | v1 done | 1.5 or 2 in hole, crush-rib fit, slotted cap |
 | PTFE guide | Optional | Spool rod → extruder |

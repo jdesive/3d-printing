@@ -36,3 +36,4 @@ toward the terminal end.
 | Date | Change | Why / result |
 |------|--------|--------------|
 | 2026-12-13 | Created | Shelf plan: no panel, PSU screwed straight under the shelf |
+| 2026-12-14 | Printed (PETG). First set broke on removal from cold glass; reprinted and removed with the bed heated — good | Use glue stick / warm-bed removal for PETG on glass |
